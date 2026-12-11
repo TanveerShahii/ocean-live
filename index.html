@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore world oceans through whale observations, vessel traffic and live underwater sound.">
+<title>Ocean Live · Underwater listening room</title>
+<style>
+:root{color-scheme:dark;--ink:#f3fbf9;--muted:#b5c9c7;--edge:#385b60;--accent:#b2f5db;--panel:#142b30;--base:#08191d;--sand:#ffdb91}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% -10%,#21535a 0%,transparent 49%),var(--base);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:28px 22px 52px}h1,h2,h3,p,figure{margin:0}h1{font:500 clamp(3.6rem,10vw,8.6rem)/.88 Georgia,serif;letter-spacing:-.075em;margin:15px 0 20px}h2{font:500 clamp(1.7rem,4vw,2.65rem)/1.12 Georgia,serif;letter-spacing:-.04em}.eyebrow{color:var(--accent);font:700 .81rem/1.55 ui-monospace,monospace;letter-spacing:.105em;text-transform:uppercase}.muted,.small,figcaption{color:var(--muted)}.small,figcaption{font-size:.85rem}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;padding:25px 0 28px}.hero img,.feature img{width:100%;display:block;object-fit:cover}.hero img{aspect-ratio:1.55;border-radius:18px;border:1px solid var(--edge)}figcaption{margin-top:6px}.hero-copy p:not(.eyebrow){max-width:46ch}.hero nav{margin-top:19px;display:flex;gap:14px;flex-wrap:wrap}a{color:var(--accent)}a:hover{color:#fff}.button-link,button{border-radius:8px;border:1px solid var(--edge);background:#1d3c3d;color:var(--ink);font:650 .93rem system-ui;padding:9px 12px;min-height:41px;cursor:pointer}.button-link{text-decoration:none}.primary{background:var(--accent);color:#102621;border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid var(--sand);outline-offset:3px}.section{margin-top:26px}.section-title{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:12px}.stations{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:15px;min-width:0}.station-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.station-head h3{font-size:1.22rem;line-height:1.15}.status{font-size:.75rem;font-weight:700;white-space:nowrap;border-radius:20px;padding:3px 8px;background:#213d3d;color:var(--muted)}.status[data-mode=live]{color:var(--accent);background:#204735}.status[data-mode=stale]{color:var(--sand)}.frame{margin-top:12px;display:grid;grid-template-columns:min-content 1fr;gap:7px}.axis{display:flex;flex-direction:column;justify-content:space-between;text-align:right;font: .67rem ui-monospace,monospace;color:#acc6c5;padding:1px 0}.view{width:100%;border:1px solid #35535a;border-radius:9px;background:#07191d;overflow:hidden;position:relative}.view canvas{display:block;width:100%;height:auto;aspect-ratio:2.3}.view .message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#cbe0de;background:#08191ddd;font-size:.91rem}.view .message[hidden]{display:none}.timekey{display:flex;justify-content:space-between;font: .75rem ui-monospace,monospace;color:#acc6c5;padding:4px 0 0 34px}.control{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.data{min-height:55px}.data p{font-size:.85rem}.meters{display:flex;gap:10px;flex-wrap:wrap}.meters span{font: .78rem ui-monospace,monospace;color:#d0eedf}.feature{display:grid;grid-template-columns:.75fr 1fr;gap:15px;align-items:start}.feature img{border-radius:10px;max-height:280px;object-position:center 55%}.feature p+p{margin-top:9px}.foot{border-top:1px solid var(--edge);margin-top:26px;padding-top:10px;color:var(--muted);font-size:.85rem}
+@media(max-width:730px){main{padding:15px 13px 35px}.hero,.stations,.feature{grid-template-columns:1fr}.hero{gap:16px;padding-top:13px}.hero img{aspect-ratio:1.85;object-position:50% 44%}.section-title{align-items:flex-start;flex-direction:column}.panel{padding:12px}.hero h1{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body><main>
+<header class="hero">
+<div class="hero-copy">
+<p class="eyebrow">World ocean observatory</p><h1>Ocean Live</h1>
+<p class="muted">Explore recent whale reports, follow ship traffic, and listen to two live underwater microphones in the Salish Sea.</p>
+<nav aria-label="Page sections"><a class="button-link primary" href="#atlas">Explore the world map</a><a class="button-link" href="#stations">Listen live</a><a class="button-link" href="#fieldnotes">Field notes</a></nav>
+</div>
+<figure><img src="orca-salish.jpg" width="1280" height="850" alt="A Southern Resident orca at the surface of dark coastal water"><figcaption>Archive photograph, not a live sighting. <a href="https://commons.wikimedia.org/wiki/File:OCNMS_-_Southern_Resident_Orca_(27908134611).jpg">Candice Emmons / NOAA</a>.</figcaption></figure>
+</header>
+<section class="section" id="atlas">
+<div class="section-title"><div><p class="eyebrow">Across five oceans</p><h2>Ocean atlas</h2><p class="small">Switch between recent wildlife reports and an updating AIS vessel map.</p></div></div>
+<div class="panel atlas">
+<div class="atlas-tools">
+<div class="atlas-switch" role="group" aria-label="Map layer"><button id="show-whales" aria-pressed="true" type="button">Whales &amp; dolphins</button><button id="show-ships" aria-pressed="false" type="button">Ship traffic</button></div>
+<label class="atlas-select" id="whale-picker">Region <select id="ocean-region"><option value="world">World</option><option value="pacific">Pacific</option><option value="atlantic">Atlantic</option><option value="indian">Indian</option><option value="arctic">Arctic</option><option value="southern">Southern</option></select></label>
+<label class="atlas-select" id="ship-picker" hidden>Feed <select id="ship-mode"><option value="baltic">Baltic live AIS</option><option value="world">Cruise ship watchlist</option></select></label>
+</div>
+<div id="whale-pane">
+<div class="atlas-frame"><svg id="whale-map" viewBox="0 0 900 450" aria-label="Map of approximate report locations"><title>Recent whale and dolphin reports</title><g id="atlas-grid"></g><path id="atlas-land"></path><g id="atlas-labels"></g><g id="atlas-points"></g></svg></div>
+<div class="atlas-under"><p id="whale-status" aria-live="polite">Loading recent reports…</p><button id="refresh-whales" type="button">Refresh reports</button></div>
+<div id="whale-detail" class="atlas-detail" aria-live="polite">Select a marker or a report below to see the observation date and source.</div>
+<div id="whale-list" class="atlas-list" aria-label="Recent reports in this map view"></div>
+<p class="small atlas-credit">Source: <a href="https://www.inaturalist.org/pages/developers">iNaturalist</a>. Openly licensed, research-grade reports from the last 30 days, excluding the newest three UTC calendar dates. Locations rounded to 0.5°; obscured records omitted. Reports are not live animal positions, and no report does not mean no whales. Land outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+</div>
+<div id="ship-pane" hidden>
+<div id="cruise-view" hidden>
+<div class="atlas-under"><label class="atlas-select">Vessel <select id="cruise-ship"><option value="queen-mary-2">Queen Mary 2</option><option value="icon-of-the-seas">Icon of the Seas</option><option value="anthem-of-the-seas">Anthem of the Seas</option><option value="le-commandant-charcot">Le Commandant Charcot</option></select></label><a href="https://www.cruiseshiptracking.com/map">Open the full cruise fleet map</a></div>
+<div class="atlas-frame" id="ship-frame"></div>
+<p class="small atlas-credit"><a href="https://www.cruiseshiptracking.com/embed/builder">Cruise ship tracking by CruiseShipTracking.com</a>. This watchlist shows selected cruise ships wherever they last reported, not all vessels. Positions refresh on the provider’s roughly 30-minute cycle. Zoom and pan inside the map.</p>
+</div>
+<div id="baltic-view">
+<div class="atlas-frame"><svg id="baltic-map" viewBox="0 0 900 340" aria-label="Recent ship traffic near Finland"><title>Recent vessel positions near Finland</title><g id="baltic-land"></g><g id="baltic-points"></g></svg></div>
+<div class="atlas-under"><p id="ship-status" aria-live="polite">Loading ship positions…</p><button id="refresh-ships" type="button">Refresh vessels</button></div>
+<div class="atlas-detail" id="ship-detail" aria-live="polite">Select an icon to view vessel ID, report time and speed.</div>
+<p class="small atlas-credit"><a href="https://www.digitraffic.fi/en/marine-traffic/">Fintraffic / Digitraffic</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Latest reports within 15 minutes from the last successful fetch; checks every minute while open. The arrows show reported course over ground, if available.</p>
+</div>
+<p class="small atlas-credit">AIS coverage and freshness vary, especially offshore and near the poles. Not for navigation or whale avoidance.</p>
+</div>
+</div></section>
+<section class="section" id="stations">
+<div class="section-title"><div><p class="eyebrow">Live audio / two hydrophones</p><h2>Watch what you hear</h2><p class="small">Start both to compare; tap a speaker button to hear only that station. Headphones optional.</p></div></div>
+<div class="stations" id="cards"></div>
+<p class="small" style="margin-top:9px">Brighter means a stronger frequency at that moment, not a confirmed animal. Time runs left to right. Each graph keeps about 50 seconds of audio history after you tune in.</p>
+</section>
+<section class="section panel feature" id="fieldnotes">
+<figure><img loading="lazy" src="orca-aerial.jpg" width="640" height="480" alt="Aerial research photo of two orcas swimming together"><figcaption>Archive photo: J50 and J16. <a href="https://commons.wikimedia.org/wiki/File:Aerial_Killer_Whales.jpg">John Durban / NOAA Fisheries, Holly Fearnbach / SR3, and Lance Barrett-Lennard / Vancouver Aquarium</a>.</figcaption></figure>
+<div><p class="eyebrow">Field notes</p><h2>What am I hearing?</h2><p class="muted">A narrow, bending line can be a tonal sound. A wide, bright stripe can be a burst of noise. Neither identifies an animal on its own. These underwater microphones also pick up boats and other background sounds.</p><p class="muted">Source timestamps indicate the most recent segment seen, not a whale’s location. Where the feed has no recording timestamp, the dashboard shows when the source segment was published.</p><p><a href="https://live.orcasound.net/">Open the original Orcasound player</a> · <a href="https://registry.opendata.aws/orcasound/">Explore the audio archive</a></p></div>
+</section>
+<footer class="foot">Independent, non-commercial listening project. Audio: <a href="https://www.orcasound.net/">Orcasound</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Color plots are derived from the actual audio and use the same license. The levels shown are relative to the digital recording, not calibrated underwater sound pressure. Player: <a href="HLS-LICENSE.txt">HLS.js license</a>.</footer>
+</main>
+<script src="hls.light.min.js"></script>
+<script src="audio.js"></script>
+<script src="world-land.js"></script>
+<script src="atlas.js"></script>
+</body></html>
