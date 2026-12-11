@@ -1,0 +1,11 @@
+.books{max-width:1020px}.book-intro{padding:38px 0 23px}.book-intro h1{font:500 clamp(3rem,10vw,6.25rem)/.98 Georgia,serif;margin:8px 0 13px;letter-spacing:-.065em}.book-intro .sub{max-width:none}
+.book-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.book-shelf button{text-align:left;min-height:151px;padding:14px 12px 12px 17px;border-radius:10px;box-shadow:inset 4px 0 var(--spine,#a795cf);background:linear-gradient(135deg,var(--cover,#2a2847),#161c33)}
+.book-shelf button[aria-pressed=true]{border-color:#d7cfff;box-shadow:inset 4px 0 var(--spine,#a795cf),0 0 0 1px #d7cfff}
+.book-shelf strong,.book-shelf small,.book-shelf span{display:block}
+.book-shelf strong{font:600 clamp(1.18rem,2.5vw,1.7rem)/1.08 Georgia,serif;margin:8px 0}.book-shelf small{color:#d3d8ed;font-size:.85rem}.book-shelf span{color:var(--spine);font:700 .73rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.065em}
+.book-shelf [data-theme=time]{--spine:#92d9ee;--cover:#233c55}.book-shelf [data-theme=mystery]{--spine:#f0d39b;--cover:#473a39}.book-shelf [data-theme=calm]{--spine:#a9e6bd;--cover:#26443f}.book-shelf [data-theme=horror]{--spine:#e2b4cc;--cover:#482d49}
+.book-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:14px}.book-heading h2{font:500 clamp(1.8rem,4vw,2.5rem)/1.1 Georgia,serif;margin:5px 0}.book-heading a{font-size:.9rem}
+.chapter-label{font-weight:650}.chapter-reader{margin:6px 0;color:var(--muted);font-size:.87rem}.book-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.book-actions button{padding:7px 12px}.autonext{color:var(--muted);font-size:.87rem;display:flex;gap:5px;align-items:center}.autonext input{accent-color:var(--accent)}
+#book-audio{width:min(100%,560px);margin:2px 0 7px}.books footer{margin-top:13px}
+@media(max-width:650px){.book-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.book-shelf button{min-height:122px}.book-intro{padding:23px 0 18px}}

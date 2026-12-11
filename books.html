@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audiobooks · Ocean Live</title>
+<meta name="description" content="A free audiobook shelf with chapter playback and local bookmarks.">
+<link rel="stylesheet" href="sleep.css"><link rel="stylesheet" href="books.css">
+<script defer src="book-catalog.js"></script><script defer src="books.js"></script>
+</head><body><main class="books">
+<nav aria-label="Ocean Live sections">
+  <a class="brand" href="./">Ocean Live</a>
+  <a href="./#atlas">Atlas</a><a href="./#stations">Hydrophones</a>
+  <a href="./#radio">Radio</a><a href="sleep.html">Sleep sounds</a>
+  <a href="books.html" aria-current="page">Audiobooks</a>
+</nav>
+<header class="book-intro"><p class="eyebrow">Ocean Live / The listening shelf</p>
+<h1>Audiobooks</h1><p class="sub">Four classics, free to listen to. Pick a title, choose a chapter, and come back to your place later.</p></header>
+<div id="shelf" class="book-shelf" role="group" aria-label="Pick a book"></div>
+<section class="panel book-player" aria-labelledby="book-title">
+  <div class="book-heading"><div><p class="eyebrow" id="book-genre">Science fiction</p><h2 id="book-title">The Time Machine</h2><p id="book-by" class="sub">H. G. Wells</p></div><a id="book-source" href="https://librivox.org/the-time-machine-v3-by-h-g-wells/" rel="noopener" target="_blank">LibriVox edition</a></div>
+  <label class="chapter-label" for="chapter">Chapter</label><select id="chapter"></select>
+  <p class="chapter-reader" id="chapter-reader"></p>
+  <div class="book-actions">
+    <button type="button" class="primary" id="book-play">Play chapter</button>
+    <button type="button" id="book-prev">Previous</button><button type="button" id="book-next">Next chapter</button>
+    <label class="autonext"><input type="checkbox" id="book-auto"> Play next automatically</label>
+  </div>
+  <audio id="book-audio" controls preload="none" aria-label="Audiobook chapter" hidden></audio>
+  <p class="status" id="book-status" role="status">Nothing plays until you press Play.</p>
+</section>
+<noscript><p>Use <a href="https://librivox.org/search">the LibriVox catalog</a> to listen if scripts are disabled.</p></noscript>
+<footer>Volunteer readings from <a href="https://librivox.org/">LibriVox</a>, streamed from the Internet Archive. These recordings are public domain in the U.S.; rules may differ elsewhere. No account required. Your bookmark is stored only in this browser.</footer>
+</main></body></html>
