@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A no-autoplay listening room with synthesized noise colors, gentle surf, and a fade-out timer.">
+<title>Sleep Sounds · Ocean Live</title>
+<link rel="stylesheet" href="sleep.css">
+<script defer src="noise-dsp.js"></script>
+<script defer src="sleep.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Ocean Live sections">
+    <a class="brand" href="./">Ocean Live</a>
+    <a href="./#atlas">Atlas</a>
+    <a href="./#stations">Hydrophones</a>
+    <a href="./#radio">Radio</a>
+    <a href="sleep.html" aria-current="page">Sleep sounds</a>
+  </nav>
+  <header class="intro">
+    <div>
+      <p class="eyebrow">Ocean Live / After hours</p>
+      <h1>Sleep sounds</h1>
+      <p class="sub">A quiet place to tune out. Pick a texture, start low, and let the timer fade it away.</p>
+    </div>
+    <svg class="moon" viewBox="0 0 340 190" aria-hidden="true">
+      <defs><linearGradient id="moonbeam" x2="0" y2="1"><stop stop-color="#d9d0ff"/><stop offset="1" stop-color="#7588ed"/></linearGradient></defs>
+      <circle cx="174" cy="78" r="57" fill="none" stroke="#7769b7" stroke-opacity=".31"/>
+      <circle cx="174" cy="78" r="66" fill="none" stroke="#7769b7" stroke-opacity=".25"/>
+      <path d="M178 35a44 44 0 1 0 34 69 41 41 0 0 1-34-69Z" fill="url(#moonbeam)"/>
+      <path d="M11 134 Q70 118 122 134 T236 134 T327 134 M20 151 Q70 137 133 151 T230 151 T316 151 M43 170 Q90 159 144 170 T236 170 T291 170" fill="none" stroke="#a19de5" stroke-opacity=".5"/>
+      <g fill="#dfdcff"><circle cx="253" cy="43" r="2"/><circle cx="70" cy="88" r="1.5"/><circle cx="229" cy="72" r="1.4"/><circle cx="92" cy="36" r="2"/><circle cx="293" cy="79" r="1.3"/></g>
+    </svg>
+  </header>
+  <section class="panel" aria-labelledby="choose-title">
+    <h2 id="choose-title">Choose a sound</h2>
+    <div class="sound-list" id="sound-list" role="group" aria-label="Sound presets">
+      <button type="button" data-type="white" aria-pressed="false"><strong>White</strong><small>Bright, even hiss</small></button>
+      <button type="button" data-type="pink" aria-pressed="true"><strong>Pink</strong><small>Softer, balanced texture</small></button>
+      <button type="button" data-type="brown" aria-pressed="false"><strong>Brown</strong><small>Low, steady rumble</small></button>
+      <button type="button" data-type="deep" aria-pressed="false"><strong>Deep</strong><small>Extra-low, “black noise” style</small></button>
+      <button type="button" data-type="surf" aria-pressed="false"><strong>Night surf</strong><small>Slow, rolling waves</small></button>
+    </div>
+    <div class="transport">
+      <div class="playing"><p class="eyebrow" id="play-state-label">Selected</p><h3 id="sound-name">Pink noise</h3><p class="status" id="sleep-status" role="status">Tap Play to start.</p></div>
+      <button type="button" id="sleep-play" class="primary">Play pink noise</button>
+    </div>
+    <div class="settings">
+      <label for="sleep-volume">Volume <span id="volume-value">22%</span><input type="range" id="sleep-volume" min="0" max="100" value="22"></label>
+      <label for="sleep-minutes">Fade-out timer
+        <select id="sleep-minutes"><option value="off">Off</option><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select>
+      </label>
+      <p class="remain" id="sleep-remaining">30 min when started</p>
+    </div>
+  </section>
+  <footer>Made in your browser. These sounds are generated, not live recordings. “Black noise” has no standard sound here; Deep is a bass-heavy preset. Playback may pause if your browser suspends the page or you lock your phone.</footer>
+</main>
+</body>
+</html>
