@@ -71,6 +71,8 @@
   <div class="radio-stations">
     <label for="radio-region">Region</label>
     <select id="radio-region"><option value="all">All regions</option><option value="na">North America</option><option value="eu">Europe</option><option value="af">Africa</option><option value="oc">Oceania</option></select>
+    <div class="radio-search-row"><label for="radio-search">Find a station</label><input id="radio-search" type="search" placeholder="Station, city, genre, language"></div>
+    <p class="small radio-count" id="radio-count" aria-live="polite"></p>
     <div id="radio-list" class="radio-list" aria-label="Radio stations"></div>
   </div>
 </div>
@@ -84,6 +86,7 @@
 </main>
 <script src="hls.light.min.js"></script>
 <script src="audio.js"></script>
+<script src="radio-directory.js"></script>
 <script src="radio.js"></script>
 <script src="world-land.js"></script>
 <script src="atlas.js"></script>

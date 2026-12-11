@@ -7,10 +7,10 @@
     { id:'dlf', name:'Deutschlandfunk', city:'Cologne, Germany', region:'eu', tz:'Europe/Berlin', format:'Public radio & current affairs · German', page:'https://www.deutschlandradio.de/streamingdienste-100.html', src:'https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3?aggregator=web' },
     { id:'cape', name:'CapeTalk', city:'Cape Town, South Africa', region:'af', tz:'Africa/Johannesburg', format:'News & talk · English', page:'https://www.primediaplus.com/station/capetalk/', src:'https://playerservices.streamtheworld.com/api/livestream-redirect/CAPE_TALK.mp3' },
     { id:'rnz', name:'RNZ Pacific', city:'Wellington, New Zealand', region:'oc', tz:'Pacific/Auckland', format:'Pacific news & culture · Mainly English', page:'https://www.rnz.co.nz/international', src:'https://stream-ice.radionz.co.nz/international.mp3' }
-  ];
+  ].concat(window.OceanRadioDirectory||[]);
   const $ = id => document.getElementById(id);
   const player=$('radio-player'), play=$('radio-play'), message=$('radio-status'),
-        list=$('radio-list'), select=$('radio-region');
+        list=$('radio-list'), select=$('radio-region'), search=$('radio-search');
   let selected=stations[0], active=false, lifecycle=0, timer;
 
   function status(s,text){message.dataset.state=s;message.textContent=text;}
@@ -31,10 +31,19 @@
     $('radio-location').textContent=selected.city;
     $('radio-format').textContent=selected.format;
     $('radio-source').href=selected.page;
-    document.querySelector('.radio-ruler').style.setProperty('--tune',(5+stations.indexOf(selected)*18)+'%');
-    label();clock();
+    document.querySelector('.radio-ruler').style.setProperty('--tune',(5+90*stations.indexOf(selected)/Math.max(1,stations.length-1))+'%');
+    label();clock();drawList();
+  }
+  function normalized(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+  function drawList(){
+    const mark=list.scrollTop;
     list.replaceChildren();
-    const visible=stations.filter(s=>select.value==='all'||s.region===select.value);
+    const label=select.options[select.selectedIndex]?.textContent||'';
+    const terms=normalized(search?.value||'').trim().split(/\s+/).filter(Boolean);
+    const visible=stations.filter(s=>(select.value==='all'||s.region===select.value)&&terms.every(t=>normalized([s.name,s.city,s.format,s.tags||'',s.region===select.value?label:''].join(' ')).includes(t)));
+    $('radio-count').textContent=visible.length+' of '+stations.length+' stations';
+    if(!visible.length){const none=document.createElement('p');none.className='small radio-empty';none.textContent='No matching stations. Try a different region or search.';list.append(none);}
+
     for(const s of visible){
       const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(s===selected));
       const name=document.createElement('span'),city=document.createElement('small');
@@ -47,6 +56,7 @@
       };
       list.append(b);
     }
+    list.scrollTop=mark;
   }
   function start(){
     window.dispatchEvent(new Event('ocean:radio-start'));
@@ -66,14 +76,9 @@
   player.addEventListener('pause',()=>{if(active)status('idle','Paused. Resume in the audio controls or stop the station.');});
   window.addEventListener('ocean:hydrophone-start',()=>{if(active)stop('Radio stopped for the underwater audio.');});
   play.onclick=()=>active?stop():start();
-  select.onchange=()=>{
-    const list=stations.filter(s=>select.value==='all'||s.region===select.value);
-    if(!list.includes(selected)){
-      const on=active;stop();selected=list[0];
-      sync();
-      if(on)start();else status('idle','Ready to play '+selected.name+'.');
-    } else sync();
-  };
+  function filter(){list.scrollTop=0;drawList();}
+  select.onchange=filter;
+  if(search)search.addEventListener('input',filter);
   sync();
   setInterval(clock,15000);
 })();

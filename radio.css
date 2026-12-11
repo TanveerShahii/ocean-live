@@ -16,3 +16,11 @@
 .radio-list small{font-size:.74rem;font-weight:500;color:var(--muted)}
 .radio-credit{margin-top:8px}
 @media(max-width:730px){.radio-dial{grid-template-columns:1fr}.radio-tuner,.radio-stations{padding:12px}}
+.radio-tuner{align-self:start}
+.radio-search-row{display:grid;gap:4px;margin-top:9px}
+.radio-search-row input{width:100%;min-height:41px;border:1px solid var(--edge);border-radius:7px;color:var(--ink);background:#0e2830;padding:7px 9px;font:inherit}
+.radio-search-row input::placeholder{color:#9ab4b6}
+.radio-count{margin-top:7px}
+.radio-list{max-height:375px;overflow:auto;overscroll-behavior:contain;padding:3px 5px 5px 3px;margin-top:4px;scrollbar-color:#658e89 #102830}
+.radio-empty{grid-column:1/-1;padding:6px}
+@media(max-width:730px){.radio-list{max-height:330px}}

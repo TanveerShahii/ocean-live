@@ -11,7 +11,7 @@ A live underwater listening room, regional radio tuner, and interactive ocean at
 | Cruise ship watchlist | Selected cruise ships on a third-party map; this is not a worldwide registry of current vessel positions. |
 | Audiobooks | Four public-domain LibriVox classics with chapter playback and browser-local bookmarks. |
 | Sleep sounds | Five locally synthesized textures with volume and a fade-out timer. No autoplay or recordings. |
-| Radio room | Six public broadcasts across four regions, with local clocks and station links. Plays directly from broadcasters; no recordings or stream proxy. |
+| Radio room | 26 public broadcasts across four regions, with search, local clocks and station links. Plays directly from broadcasters; no recordings or stream proxy. |
 | Salish Sea listening room | Two live Orcasound hydrophones with rolling, 80 Hz–4 kHz Web Audio spectrograms. Color represents relative signal strength, not calibrated underwater sound levels or whale identification. |
 
 ## Run locally
