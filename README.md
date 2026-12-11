@@ -1,6 +1,6 @@
 # Ocean Live
 
-A live underwater listening room and an interactive ocean atlas for exploring **what was reported, where, and when**.
+A live underwater listening room, regional radio tuner, and interactive ocean atlas for exploring **what was reported, where, and when**.
 
 **[Open the live demo](https://ocean-live-listening.sociablebuttercup7.chatgpt.site/)**
 
@@ -9,6 +9,7 @@ A live underwater listening room and an interactive ocean atlas for exploring **
 | Whale and dolphin atlas | Recent research-grade, openly licensed iNaturalist reports across five ocean views. Select a marker for the observation date and attribution. Reports are not the animals’ current positions. |
 | Baltic ship traffic | Fintraffic AIS vessel reports from the last 15 minutes, refreshed every minute while the view is open. Select a vessel for its MMSI, last report time, and reported speed. |
 | Cruise ship watchlist | Selected cruise ships on a third-party map; this is not a worldwide registry of current vessel positions. |
+| Radio room | Six public broadcasts across four regions, with local clocks and station links. Plays directly from broadcasters; no recordings or stream proxy. |
 | Salish Sea listening room | Two live Orcasound hydrophones with rolling, 80 Hz–4 kHz Web Audio spectrograms. Color represents relative signal strength, not calibrated underwater sound levels or whale identification. |
 
 ## Run locally

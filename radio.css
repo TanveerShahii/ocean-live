@@ -1,0 +1,18 @@
+.radio-dial{display:grid;grid-template-columns:1.15fr 1fr;gap:13px;background:linear-gradient(135deg,#163335,#11262c)}
+.radio-tuner,.radio-stations{border:1px solid var(--edge);border-radius:10px;padding:14px;background:#0b2229;min-width:0}
+.radio-tuner-head{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.radio-tuner h3{font:500 clamp(1.8rem,4vw,3rem)/1.08 Georgia,serif;color:var(--ink);letter-spacing:-.035em;margin:4px 0}
+.radio-clock{font:.82rem/1.5 ui-monospace,monospace;color:var(--sand)}
+.radio-ruler{height:22px;position:relative;margin:13px 0 11px;background:repeating-linear-gradient(90deg,#547b7b 0px,#547b7b 1px,transparent 1px,transparent 13px) left center/100% 12px no-repeat;border-bottom:1px solid var(--edge)}
+.radio-ruler::after{content:"";position:absolute;left:var(--tune,4%);top:1px;bottom:0;background:var(--sand);width:2px;box-shadow:0 0 12px #ffd78a75}
+.radio-controls{display:flex;align-items:center;flex-wrap:wrap;gap:13px}
+.radio-status{margin-top:8px;min-height:1.55em}.radio-status[data-state="playing"]{color:var(--accent)}.radio-status[data-state="error"]{color:var(--sand)}
+#radio-player{width:100%;margin-top:10px}
+.radio-stations label{font-weight:650;margin-right:8px}
+.radio-stations select{color:var(--ink);background:#1d3c3d;border:1px solid var(--edge);border-radius:7px;padding:7px;font:inherit;min-height:41px;max-width:100%}
+.radio-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.radio-list button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:49px}
+.radio-list button[aria-pressed='true']{border-color:var(--accent);color:var(--accent)}
+.radio-list small{font-size:.74rem;font-weight:500;color:var(--muted)}
+.radio-credit{margin-top:8px}
+@media(max-width:730px){.radio-dial{grid-template-columns:1fr}.radio-tuner,.radio-stations{padding:12px}}

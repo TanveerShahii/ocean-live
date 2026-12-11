@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore world oceans through whale observations, vessel traffic and live underwater sound.">
+<meta name="description" content="Explore world oceans through whale observations, vessel traffic, regional radio and live underwater sound.">
 <title>Ocean Live · Underwater listening room</title>
 <style>
 :root{color-scheme:dark;--ink:#f3fbf9;--muted:#b5c9c7;--edge:#385b60;--accent:#b2f5db;--panel:#142b30;--base:#08191d;--sand:#ffdb91}
@@ -11,13 +11,14 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="radio.css">
 </head>
 <body><main>
 <header class="hero">
 <div class="hero-copy">
 <p class="eyebrow">World ocean observatory</p><h1>Ocean Live</h1>
 <p class="muted">Explore recent whale reports, follow ship traffic, and listen to two live underwater microphones in the Salish Sea.</p>
-<nav aria-label="Page sections"><a class="button-link primary" href="#atlas">Explore the world map</a><a class="button-link" href="#stations">Listen live</a><a class="button-link" href="#fieldnotes">Field notes</a></nav>
+<nav aria-label="Page sections"><a class="button-link primary" href="#atlas">Explore the world map</a><a class="button-link" href="#stations">Hydrophones</a><a class="button-link" href="#radio">Live radio</a></nav>
 </div>
 <figure><img src="orca-salish.jpg" width="1280" height="850" alt="A Southern Resident orca at the surface of dark coastal water"><figcaption>Archive photograph, not a live sighting. <a href="https://commons.wikimedia.org/wiki/File:OCNMS_-_Southern_Resident_Orca_(27908134611).jpg">Candice Emmons / NOAA</a>.</figcaption></figure>
 </header>
@@ -56,6 +57,25 @@
 <div class="stations" id="cards"></div>
 <p class="small" style="margin-top:9px">Brighter means a stronger frequency at that moment, not a confirmed animal. Time runs left to right. Each graph keeps about 50 seconds of audio history after you tune in.</p>
 </section>
+<section class="section" id="radio">
+<div class="section-title"><div><p class="eyebrow">Regional broadcasts</p><h2>Radio room</h2><p class="small">Tune into a real broadcast around the world. These are radio stations, not underwater microphones.</p></div></div>
+<div class="panel radio-dial">
+  <div class="radio-tuner">
+    <div class="radio-tuner-head"><div><p class="eyebrow" id="radio-location">Austin, TX</p><h3 id="radio-name">KUT 90.5</h3></div><span id="radio-clock" class="radio-clock">—</span></div>
+    <p class="small" id="radio-format">Public radio · English</p>
+    <div class="radio-ruler" aria-hidden="true"></div>
+    <div class="radio-controls"><button class="primary" id="radio-play" type="button">Play KUT 90.5</button><a id="radio-source" href="https://www.kut.org/how-to-listen" target="_blank" rel="noopener noreferrer">Broadcaster site</a></div>
+    <audio id="radio-player" preload="none" playsinline controls hidden aria-label="Live radio audio player"></audio>
+    <p class="small radio-status" id="radio-status" role="status">Choose a station and tap Play.</p>
+  </div>
+  <div class="radio-stations">
+    <label for="radio-region">Region</label>
+    <select id="radio-region"><option value="all">All regions</option><option value="na">North America</option><option value="eu">Europe</option><option value="af">Africa</option><option value="oc">Oceania</option></select>
+    <div id="radio-list" class="radio-list" aria-label="Radio stations"></div>
+  </div>
+</div>
+<p class="small radio-credit">Audio connects directly to each broadcaster’s public stream; Ocean Live does not record or retransmit it. Streams may carry station ads or have regional restrictions. Starting a radio station stops the hydrophones, and vice versa.</p>
+</section>
 <section class="section panel feature" id="fieldnotes">
 <figure><img loading="lazy" src="orca-aerial.jpg" width="640" height="480" alt="Aerial research photo of two orcas swimming together"><figcaption>Archive photo: J50 and J16. <a href="https://commons.wikimedia.org/wiki/File:Aerial_Killer_Whales.jpg">John Durban / NOAA Fisheries, Holly Fearnbach / SR3, and Lance Barrett-Lennard / Vancouver Aquarium</a>.</figcaption></figure>
 <div><p class="eyebrow">Field notes</p><h2>What am I hearing?</h2><p class="muted">A narrow, bending line can be a tonal sound. A wide, bright stripe can be a burst of noise. Neither identifies an animal on its own. These underwater microphones also pick up boats and other background sounds.</p><p class="muted">Source timestamps indicate the most recent segment seen, not a whale’s location. Where the feed has no recording timestamp, the dashboard shows when the source segment was published.</p><p><a href="https://live.orcasound.net/">Open the original Orcasound player</a> · <a href="https://registry.opendata.aws/orcasound/">Explore the audio archive</a></p></div>
@@ -64,6 +84,7 @@
 </main>
 <script src="hls.light.min.js"></script>
 <script src="audio.js"></script>
+<script src="radio.js"></script>
 <script src="world-land.js"></script>
 <script src="atlas.js"></script>
 </body></html>

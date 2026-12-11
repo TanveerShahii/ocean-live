@@ -76,6 +76,7 @@ class Channel{
   }
  }
  async start(){
+  window.dispatchEvent(new Event('ocean:hydrophone-start'));
   this.connected=true;const v=++this.revision;
   this.$('.start').textContent='Stop stream';this.$('.speaker').disabled=false;
   this.$('.message').textContent='Connecting to real underwater audio…';this.$('.message').hidden=false;
@@ -157,6 +158,7 @@ class Channel{
  }
 }
 const channels=stations.map(x=>new Channel(x));
+window.addEventListener('ocean:radio-start',()=>{for(const c of channels)if(c.connected)c.stop();});
 function applySolo(){
  for(const c of channels){
    const yes=c===solo&&c.connected;
